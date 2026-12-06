@@ -3,13 +3,23 @@ import { PrimaryButton } from "../../atoms/button/PrimaryButton"
 import { InputArea } from "../../molecules/InputArea"
 import { useState } from "react"
 
-export const AddGoalDialog = () => {
+type Props = {
+  onAddGoal: (title: string, goalTime: number) => void;
+}
+
+export const AddGoalDialog = ({ onAddGoal }: Props) => {
 
   const [goalTitle, setGoalTitle] = useState<string>("");
-  const [goalTime, setGoalTime] = useState<string>("");
+  const [goalTime, setGoalTime] = useState<number>(0);
 
   const onClickAddGoal = () => {
-
+    if (goalTitle && goalTime) {
+      onAddGoal(goalTitle, goalTime);
+      setGoalTitle("");
+      setGoalTime(0);
+    } else {
+      alert("入力されていない項目があります")
+    }
   }
 
   return (
@@ -32,12 +42,12 @@ export const AddGoalDialog = () => {
                 <InputArea value={goalTitle} onChange={(e) => setGoalTitle(e.target.value)}>タイトル</InputArea>
               </Box>
               <Box mb={5}>
-               <InputArea value={goalTime} inputType="number" onChange={(e) => setGoalTime(e.target.value)}>毎週の目標回数</InputArea>
+                <InputArea value={goalTime} inputType="number" onChange={(e) => setGoalTime(Number(e.target.value))}>毎週の目標回数</InputArea>
               </Box>
-              <PrimaryButton buttonColor="orange" onClick={onClickAddGoal}>追加する</PrimaryButton>
             </Flex>
           </Dialog.Body>
           <Dialog.Footer>
+            <PrimaryButton buttonColor="orange" onClick={onClickAddGoal}>追加する</PrimaryButton>
           </Dialog.Footer>
         </Dialog.Content>
       </Dialog.Positioner>
