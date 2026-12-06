@@ -1,0 +1,46 @@
+import { Box, CloseButton, Dialog, Flex } from "@chakra-ui/react"
+import { PrimaryButton } from "../../atoms/button/PrimaryButton"
+import { InputArea } from "../../molecules/InputArea"
+import { useState } from "react"
+
+export const AddGoalDialog = () => {
+
+  const [goalTitle, setGoalTitle] = useState<string>("");
+  const [goalTime, setGoalTime] = useState<string>("");
+
+  const onClickAddGoal = () => {
+
+  }
+
+  return (
+    <Dialog.Root placement={"center"}>
+      <Dialog.Trigger asChild>
+        <PrimaryButton width={"100%"} buttonColor="green">目標を追加</PrimaryButton>
+      </Dialog.Trigger>
+      <Dialog.Backdrop bg={"gray.800/80"} />
+      <Dialog.Positioner>
+        <Dialog.Content bg={"white"} pt={3}>
+          <Dialog.CloseTrigger asChild>
+            <CloseButton size={"sm"} />
+          </Dialog.CloseTrigger>
+          <Dialog.Header>
+            <Dialog.Title fontSize={30}>目標を追加する</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>
+            <Flex direction={"column"} gap={4}>
+              <Box>
+                <InputArea value={goalTitle} onChange={(e) => setGoalTitle(e.target.value)}>タイトル</InputArea>
+              </Box>
+              <Box mb={5}>
+               <InputArea value={goalTime} inputType="number" onChange={(e) => setGoalTime(e.target.value)}>毎週の目標回数</InputArea>
+              </Box>
+              <PrimaryButton buttonColor="orange" onClick={onClickAddGoal}>追加する</PrimaryButton>
+            </Flex>
+          </Dialog.Body>
+          <Dialog.Footer>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog.Positioner>
+    </Dialog.Root>
+  )
+}

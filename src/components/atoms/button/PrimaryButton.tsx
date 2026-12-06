@@ -5,7 +5,7 @@ type Props = {
   children: ReactNode;
   buttonColor: string;
   width ?: string;
-  onClick: ()=> void;
+  onClick?: ()=> void;
 }
 
 export const PrimaryButton = (props: Props) => {
