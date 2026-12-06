@@ -1,10 +1,25 @@
-import { Box, Heading, Text } from "@chakra-ui/react"
+import { Box, Flex, Heading, Text } from "@chakra-ui/react"
+import { PrimaryButton } from "../../atoms/button/PrimaryButton"
 
-export const HabbitCard = () => {
+type Props = {
+  title: string;
+  goalTimes: number;
+}
+
+export const HabbitCard = (props: Props) => {
+
+  const{title, goalTimes}=props;
   return (
-    <Box w={"50%"} p={6} bg={"pink.200"} borderRadius={6} textAlign={"center"}>
-      <Heading fontSize={30} mb={2}>毎朝水を飲む</Heading>
-      <Text fontSize={40}>1/7</Text>
-    </Box>
+    <>
+      <Box w={"calc(50% - 16px)"} p={6} bg={"pink.200"} borderRadius={6} textAlign={"center"}>
+        <Heading fontSize={30} mb={4}>{title}</Heading>
+        <Text fontSize={40} mb={4}>1/{goalTimes}</Text>
+        <Flex w={"100%"}  justifyContent={"center"} gap={6}>
+          <PrimaryButton buttonColor="orange">達成</PrimaryButton>
+          <PrimaryButton buttonColor="teal">編集</PrimaryButton>
+          <PrimaryButton buttonColor="blue">削除</PrimaryButton>
+        </Flex>
+      </Box>
+    </>
   )
 }
