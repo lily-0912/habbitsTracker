@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Habbit } from "../types/Habbit";
+import type { Habbit } from "../types/habbit";
 
 export const useAddGoal = () => {
   const [addCards, setAddCards] = useState<Habbit[]>([]);
