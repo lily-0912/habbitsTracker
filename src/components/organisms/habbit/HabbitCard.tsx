@@ -1,14 +1,11 @@
 import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 import { PrimaryButton } from "../../atoms/button/PrimaryButton"
+import type { Habbit } from "../../../types/habbit";
 
-type Props = {
-  title: string;
-  goalTimes: number;
-}
 
-export const HabbitCard = (props: Props) => {
+export const HabbitCard = (props: Habbit) => {
 
-  const{title, goalTimes}=props;
+  const{title, goalTime}=props;
 
   const onClickAchivement = () => {
 
@@ -26,7 +23,7 @@ export const HabbitCard = (props: Props) => {
     <>
       <Box w={"calc(50% - 16px)"} p={6} bg={"pink.200"} borderRadius={6} textAlign={"center"}>
         <Heading fontSize={30} mb={4}>{title}</Heading>
-        <Text fontSize={40} mb={4}>1/{goalTimes}</Text>
+        <Text fontSize={40} mb={4}>1/{goalTime}</Text>
         <Flex w={"100%"}  justifyContent={"center"} gap={6}>
           <PrimaryButton buttonColor="orange" onClick={onClickAchivement}>達成</PrimaryButton>
           <PrimaryButton buttonColor="teal" onClick={onClickEdit}>編集</PrimaryButton>

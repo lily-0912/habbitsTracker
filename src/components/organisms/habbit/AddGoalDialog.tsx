@@ -2,30 +2,34 @@ import { Box, CloseButton, Dialog, Flex } from "@chakra-ui/react"
 import { PrimaryButton } from "../../atoms/button/PrimaryButton"
 import { InputArea } from "../../molecules/InputArea"
 import { useState } from "react"
+import { v4 as uuidv4 } from 'uuid';
 
 type Props = {
-  onAddGoal: (title: string, goalTime: number) => void;
+  onAddGoal: (id: string, title: string, goalTime: number) => void;
 }
 
 export const AddGoalDialog = ({ onAddGoal }: Props) => {
 
   const [goalTitle, setGoalTitle] = useState<string>("");
   const [goalTime, setGoalTime] = useState<number>(1);
-  const [open , setOpen] = useState<boolean>(false);
+  const [open, setOpen] = useState<boolean>(false);
+
 
   const onClickAddGoal = () => {
+    const id = uuidv4();
     if (goalTitle && goalTime) {
-      onAddGoal(goalTitle, goalTime);
+      onAddGoal(id, goalTitle, goalTime);
       setOpen(false);
       setGoalTitle("");
       setGoalTime(1);
+
     } else {
       alert("入力されていない項目があります")
     }
   }
 
   return (
-    <Dialog.Root placement={"center"} open={open} onOpenChange={(e)=>setOpen(e.open)}>
+    <Dialog.Root placement={"center"} open={open} onOpenChange={(e) => setOpen(e.open)}>
       <Dialog.Trigger asChild>
         <PrimaryButton width={"100%"} buttonColor="green">目標を追加</PrimaryButton>
       </Dialog.Trigger>

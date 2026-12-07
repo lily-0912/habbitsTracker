@@ -4,10 +4,10 @@ import type { Habbit } from "../types/habbit";
 export const useAddGoal = () => {
   const [addCards, setAddCards] = useState<Habbit[]>([]);
 
-  const addGoal = (title: string, goalTime: number) => {
+  const addGoal = (id: string, title: string, goalTime: number) => {
     setAddCards((prevCards) => [
       ...prevCards,
-      { title, goalTime }
+      { id, title, goalTime }
     ])
   }
   return { addGoal, addCards }

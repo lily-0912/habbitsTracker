@@ -14,7 +14,10 @@ export const Home = () => {
         <AddGoalDialog onAddGoal={addGoal}/>
         <Flex gap={8} flexWrap={"wrap"}>
           {addCards.map((addCard) => (
-            <HabbitCard key={addCard.title} title={addCard.title} goalTimes={addCard.goalTime} />
+            <>
+            <HabbitCard key={addCard.id} title={addCard.title} goalTime={addCard.goalTime} />
+            {console.log(addCard.id)}
+            </>
           ))}
         </Flex>
       </Flex>
