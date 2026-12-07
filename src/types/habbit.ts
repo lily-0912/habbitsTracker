@@ -1,5 +1,5 @@
 export type Habbit = {
-  id?: string;
+  id: string;
   title: string;
   goalTime: number;
 }

@@ -2,10 +2,9 @@ import { Box, CloseButton, Dialog, Flex } from "@chakra-ui/react"
 import { PrimaryButton } from "../../atoms/button/PrimaryButton"
 import { InputArea } from "../../molecules/InputArea"
 import { useState } from "react"
-import { v4 as uuidv4 } from 'uuid';
 
 type Props = {
-  onAddGoal: (id: string, title: string, goalTime: number) => void;
+  onAddGoal: ( title: string, goalTime: number) => void;
 }
 
 export const AddGoalDialog = ({ onAddGoal }: Props) => {
@@ -16,9 +15,8 @@ export const AddGoalDialog = ({ onAddGoal }: Props) => {
 
 
   const onClickAddGoal = () => {
-    const id = uuidv4();
     if (goalTitle && goalTime) {
-      onAddGoal(id, goalTitle, goalTime);
+      onAddGoal( goalTitle, goalTime);
       setOpen(false);
       setGoalTitle("");
       setGoalTime(1);

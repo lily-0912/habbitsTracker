@@ -1,22 +1,19 @@
 import { Box, Flex, Heading, Text } from "@chakra-ui/react"
 import { PrimaryButton } from "../../atoms/button/PrimaryButton"
-import type { Habbit } from "../../../types/habbit";
 
+type Props = {
+  onDeleteCard: (id: string) => void;
+  id: string;
+  title: string;
+  goalTime: number;
+}
 
-export const HabbitCard = (props: Habbit) => {
+export const HabbitCard = (props: Props) => {
 
-  const{title, goalTime}=props;
-
-  const onClickAchivement = () => {
-
-  }
-
-  const onClickEdit = () => {
-
-  }
+  const { id, title, goalTime, onDeleteCard } = props;
 
   const onClickDelete = () => {
-
+    onDeleteCard(id)
   }
 
   return (
@@ -24,9 +21,9 @@ export const HabbitCard = (props: Habbit) => {
       <Box w={"calc(50% - 16px)"} p={6} bg={"pink.200"} borderRadius={6} textAlign={"center"}>
         <Heading fontSize={30} mb={4}>{title}</Heading>
         <Text fontSize={40} mb={4}>1/{goalTime}</Text>
-        <Flex w={"100%"}  justifyContent={"center"} gap={6}>
-          <PrimaryButton buttonColor="orange" onClick={onClickAchivement}>達成</PrimaryButton>
-          <PrimaryButton buttonColor="teal" onClick={onClickEdit}>編集</PrimaryButton>
+        <Flex w={"100%"} justifyContent={"center"} gap={6}>
+          <PrimaryButton buttonColor="orange">達成</PrimaryButton>
+          <PrimaryButton buttonColor="teal">編集</PrimaryButton>
           <PrimaryButton buttonColor="blue" onClick={onClickDelete}>削除</PrimaryButton>
         </Flex>
       </Box>
