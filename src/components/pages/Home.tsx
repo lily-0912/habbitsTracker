@@ -5,7 +5,7 @@ import { AddGoalDialog } from "../organisms/habbit/AddGoalDialog"
 import { useCard } from "../../hooks/useCard"
 
 export const Home = () => {
-   const { addGoal, cards, deleteCard } = useCard();
+   const { addGoal, cards, deleteCard, achiveGoal } = useCard();
 
   return (
     <>
@@ -14,7 +14,7 @@ export const Home = () => {
         <AddGoalDialog onAddGoal={addGoal}/>
         <Flex gap={8} flexWrap={"wrap"}>
           {cards.map((card) => (
-            <HabbitCard key={card.id} id={card.id} title={card.title} goalTime={card.goalTime} onDeleteCard={deleteCard}/>
+            <HabbitCard key={card.id} id={card.id} title={card.title} goalTime={card.goalTime} achiveTime={card.achiveTime} onDeleteCard={deleteCard} onAchiveGoal={achiveGoal}/>
           ))}
         </Flex>
       </Flex>
